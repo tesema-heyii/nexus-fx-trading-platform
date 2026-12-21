@@ -1,12 +1,12 @@
 # Implementation roadmap
 
-## Phase 1 — foundation (current)
+## Phase 1 — foundation (reviewed; acceptance still open)
 
 Architecture, requirements, API/database/security/test/deployment plans, repository structure, strict TS, lint/format configuration, environment template and basic error conventions. Acceptance: dependencies install, typecheck/lint pass, docs consistent.
 
-## Phase 2 — secure data and identity
+## Phase 2 — secure data and identity (in progress)
 
-Supabase migrations, RLS, Auth SSR, profile/settings, typed repositories, audit foundations and integration tests.
+Implemented in the initial Phase 2 slice: a versioned identity/settings/audit migration with owner-scoped RLS, safe signup provisioning, and initial database row types. Remaining acceptance work: install and lock Supabase SSR/client packages, configure request-scoped Auth SSR clients and session refresh, build profile/settings repositories and protected server access, run migrations and RLS tests against local Supabase, and verify clean install/typecheck/lint/build. No credentials or local Supabase runtime are configured in this workspace.
 
 ## Phase 3 — market data
 

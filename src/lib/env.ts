@@ -16,3 +16,17 @@ const serverEnvSchema = z.object({
 export function getServerEnv() {
   return serverEnvSchema.parse(process.env);
 }
+
+export function getSupabasePublicEnv() {
+  const env = getServerEnv();
+  if (!env.NEXT_PUBLIC_SUPABASE_URL || !env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    throw new Error(
+      "Supabase URL and anon key must be configured for database access.",
+    );
+  }
+
+  return {
+    url: env.NEXT_PUBLIC_SUPABASE_URL,
+    anonKey: env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  };
+}

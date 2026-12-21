@@ -27,4 +27,4 @@ Indexes cover candle lookup `(pair_id,timeframe,open_time DESC)`, signal feed `(
 
 RLS is enabled on all user data. Policies scope rows by authenticated owner; child rows inherit ownership via secure policy checks or a safe helper. Public reference data is read-only. Admin access uses server-verified role checks and separate RLS policies. Never expose service role credentials. Migration and seed scripts must contain no production secrets. Delete behavior is explicit; audit and market history are not cascaded casually.
 
-The initial migration phase will create constraints and policies before application access. RLS policy tests must cover anonymous, owner, other user and admin contexts.
+The first Phase 2 migration creates profiles, roles/profile_roles, risk_settings and audit_logs with constraints, signup provisioning and RLS before application access. Role assignment and audit writes are unavailable to client roles. RLS policy tests must cover anonymous, owner, other user and admin contexts; these tests and a local Supabase run are still pending.

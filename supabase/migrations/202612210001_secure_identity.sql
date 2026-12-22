@@ -14,7 +14,7 @@ create table public.profiles (
 );
 
 create table public.roles (
-  id smallint generated always as identity primary key,
+  id uuid primary key default gen_random_uuid(),
   name text not null unique check (name in ('user', 'admin')),
   description text not null
 );
@@ -25,7 +25,7 @@ values ('user', 'Standard authenticated platform user'),
 
 create table public.profile_roles (
   profile_id uuid not null references public.profiles (id) on delete cascade,
-  role_id smallint not null references public.roles (id) on delete restrict,
+  role_id uuid not null references public.roles (id) on delete restrict,
   granted_at timestamptz not null default now(),
   granted_by uuid references public.profiles (id) on delete set null,
   primary key (profile_id, role_id)
@@ -41,7 +41,7 @@ create table public.risk_settings (
 );
 
 create table public.audit_logs (
-  id bigint generated always as identity primary key,
+  id uuid primary key default gen_random_uuid(),
   actor_id uuid references public.profiles (id) on delete set null,
   action text not null check (length(action) between 1 and 100),
   object_type text not null check (length(object_type) between 1 and 80),
@@ -100,7 +100,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  default_role_id smallint;
+  default_role_id uuid;
 begin
   insert into public.profiles (id, display_name)
   values (new.id, left(nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''), 80));

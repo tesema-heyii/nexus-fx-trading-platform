@@ -18,4 +18,4 @@ All JSON endpoints use versioned `/api/v1` routes, validated input/output schema
 
 Inputs are Zod validated at boundaries. Price, pair, timeframe, date range, pagination and text sizes are bounded. Do not return provider secrets, raw privileged errors, another user's records or unvalidated model output. Provider failures map to `503` with a safe code; malformed requests `400`, unauthenticated `401`, unauthorized `403`, missing resources `404`, and rate-limited `429`. Mutations that may be retried use idempotency keys.
 
-This is a planned contract; routes are not implemented in Phase 1.
+This document includes the wider product contract. The implemented Phase 3 route subset, request ownership rules, and unavailable integrations are tracked in `docs/PHASE3_SETUP.md`. Unimplemented routes in the table remain planned and must not be treated as available.

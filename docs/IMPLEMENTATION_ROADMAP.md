@@ -1,31 +1,37 @@
 # Implementation roadmap
 
-## Phase 1 — foundation (reviewed; acceptance still open)
+## Phase 1 — foundation
 
-Architecture, requirements, API/database/security/test/deployment plans, repository structure, strict TS, lint/format configuration, environment template and basic error conventions. Acceptance: dependencies install, typecheck/lint pass, docs consistent.
+Architecture, requirements, API/database/security/test/deployment plans, repository structure, strict TypeScript, lint/format configuration, environment template, and baseline error conventions.
 
-## Phase 2 — secure data and identity (in progress)
+## Phase 2 — frontend foundation
 
-Implemented in the initial Phase 2 slice: a versioned identity/settings/audit migration with owner-scoped RLS, safe signup provisioning, and initial database row types. Remaining acceptance work: install and lock Supabase SSR/client packages, configure request-scoped Auth SSR clients and session refresh, build profile/settings repositories and protected server access, run migrations and RLS tests against local Supabase, and verify clean install/typecheck/lint/build. No credentials or local Supabase runtime are configured in this workspace.
+Responsive dark workspace, landing/auth screens, dashboard route family, unavailable-data states, Lightweight Charts and initial controls are present. This phase is not accepted yet: shadcn/ui is not integrated, named reusable dashboard components and browser responsive/accessibility tests are incomplete, and several watchlist/journal/assistant/strategy controls are local previews rather than persisted features. No live provider or trading engine is configured. See `docs/PHASES_1_3_AUDIT.md`.
 
-## Phase 3 — market data
+## Phase 3 — backend, database, identity, and security
 
-Provider comparison with current limits/licensing, adapter contract, normalization, freshness/gap validation, ingestion and market/pair views.
+Implemented in this slice: Supabase SSR/browser/admin clients; auth register/login/logout/recovery; cookie refresh and protected dashboard/admin routes; canonical Supabase migrations for reference/market and user-owned tables; owner RLS; validated, request-scoped APIs; admin-only ingestion with audit writes; same-origin mutation checks and an in-process rate limiter.
 
-## Phase 4 — quantitative analysis
+Acceptance is still pending: Supabase credentials and email configuration, Docker access to execute migrations and integration tests, two-user RLS verification, shared production rate limiting, and a completed post-update check suite. See `docs/PHASE3_SETUP.md` and `docs/PHASES_1_3_AUDIT.md`. Do not treat this phase as production-ready until those checks pass.
 
-Indicators, three versioned strategies, confidence explanation, risk calculator and comprehensive deterministic tests.
+## Phase 4 — market data
 
-## Phase 5 — intelligence experience
+Provider comparison and licensing, adapter contract, normalization, freshness/gap validation, ingestion workers, and live pair views.
 
-Responsive dashboard, pair explorer/charts, signals, assistant with Ollama and fallback, calendar/sessions/volatility and notifications.
+## Phase 5 — quantitative analysis
 
-## Phase 6 — paper trading and evaluation
+Deterministic indicators, versioned strategies, signal explanations, risk calculations, and comprehensive model tests.
 
-Backtests with realistic fills/costs and validation splits, strategy management, journal, watchlists and performance analytics.
+## Phase 6 — intelligence experience
 
-## Phase 7 — hardening and release readiness
+Live pair charts, signals, assistant fallback, economic calendar, sessions, volatility, and notification delivery.
 
-Admin tools, rate limits, observability, threat/dependency review, E2E/API tests, deployment, restore drill and production-readiness report.
+## Phase 7 — paper trading and evaluation
 
-Each phase reports scope, changed files, tests/results, limits, remaining work and acceptance status. Do not mark incomplete capabilities as done. Phase 2 begins only when requested.
+Backtests with realistic fills/costs and validation splits, strategy management, journal, watchlists, and performance analytics.
+
+## Phase 8 — hardening and release readiness
+
+Shared rate limits, observability, dependency/secret review, API and browser security tests, deployment, restore drill, and production-readiness report.
+
+Each phase reports scope, changed files, test results, limits, remaining work, and acceptance status. Do not claim incomplete capabilities are complete.
